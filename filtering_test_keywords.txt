@@ -1,0 +1,15 @@
+Python programming tutorial
+*** Machine learning basics
+Web scraping with Python
+Data analysis pandas
+*** Artificial intelligence overview
+Deep learning neural networks
+JavaScript frameworks ***
+React vs Vue development
+Node.js *** backend development
+Database design principles
+*** Docker containerization ***
+Kubernetes orchestration
+AWS cloud services
+*** DevOps best practices
+CI/CD pipeline setup

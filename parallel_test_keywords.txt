@@ -1,0 +1,10 @@
+Python programming tutorial
+Machine learning basics
+Web scraping with Python
+Data analysis pandas
+Artificial intelligence overview
+Deep learning neural networks
+JavaScript frameworks comparison
+React vs Vue development
+Node.js backend development
+Database design principles
