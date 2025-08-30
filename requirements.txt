@@ -1,0 +1,32 @@
+# Google Search Project Requirements
+# Thư viện chính cho tìm kiếm Google
+googlesearch-python==1.3.0
+
+# Thư viện cho HTTP requests và web scraping
+requests>=2.20.0
+beautifulsoup4>=4.9.0
+
+# Thư viện GUI (tkinter đã có sẵn trong Python)
+# tkinter - built-in with Python
+
+# Thư viện xử lý đa luồng và logging (built-in)
+# threading - built-in with Python
+# queue - built-in with Python  
+# logging - built-in with Python
+# time - built-in with Python
+# random - built-in with Python
+# os - built-in with Python
+# concurrent.futures - built-in with Python (Python 3.2+)
+
+# Thư viện bổ sung có thể cần thiết
+urllib3>=1.26.0
+certifi>=2021.5.25
+
+# Thư viện cho xử lý proxy (nếu cần)
+PySocks>=1.7.1
+
+# Thư viện cho xử lý encoding và text
+chardet>=4.0.0
+
+# Thư viện để đóng gói thành .exe
+pyinstaller>=5.0.0

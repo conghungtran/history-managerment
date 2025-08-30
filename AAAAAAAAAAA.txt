@@ -1,0 +1,20 @@
+Mobile app development|https://flutter.dev|https://reactnative.dev
+Database design|https://postgresql.org|https://mysql.com|https://mongodb.com
+JavaScript frameworks|https://reactjs.org|https://vuejs.org|https://angular.io
+Web scraping guide|https://scrapy.org|https://beautifulsoup.org|https://selenium.org
+Testing frameworks|https://jest.io|https://pytest.org
+Version control|https://git-scm.com|https://github.com
+DevOps practices|https://jenkins.io|https://gitlab.com|https://github.com
+Backend development|https://nodejs.org|https://django.org
+Blockchain technology|https://ethereum.org|https://bitcoin.org
+Python programming tutorial|https://python.org|https://docs.python.org|https://realpython.com
+Frontend frameworks|https://svelte.dev|https://nextjs.org
+AI and neural networks|https://tensorflow.org|https://pytorch.org
+Cybersecurity basics|https://owasp.org|https://nist.gov|https://sans.org
+Cloud computing AWS|https://aws.amazon.com|https://azure.microsoft.com
+Deployment tools|https://docker.com|https://heroku.com
+Game development|https://unity.com|https://unrealengine.com
+*** Docker containers|https://docker.com|https://kubernetes.io
+*** Machine learning basics|https://ml.org|https://scikit-learn.org
+Data analysis pandas|https://pandas.pydata.org|https://numpy.org|https://matplotlib.org
+API development|https://fastapi.tiangolo.com|https://flask.palletsprojects.com

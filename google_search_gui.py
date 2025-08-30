@@ -47,14 +47,29 @@ class GoogleSearchGUI:
         # Main frame
         main_frame = ttk.Frame(self.root, padding="10")
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
-        
+
         # Configure grid weights
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(0, weight=1)
-        main_frame.columnconfigure(1, weight=1)
+        main_frame.columnconfigure(0, weight=1)
+        main_frame.rowconfigure(0, weight=1)
+
+        # Create notebook for tabs
+        self.notebook = ttk.Notebook(main_frame)
+        self.notebook.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
+
+        # Create tabs
+        self.create_search_tab()
+        self.create_distributor_tab()
+
+    def create_search_tab(self):
+        # Google Search tab
+        search_frame = ttk.Frame(self.notebook, padding="10")
+        self.notebook.add(search_frame, text="Google Search")
+        search_frame.columnconfigure(1, weight=1)
         
         # Configuration Section
-        config_frame = ttk.LabelFrame(main_frame, text="Configuration", padding="10")
+        config_frame = ttk.LabelFrame(search_frame, text="Configuration", padding="10")
         config_frame.grid(row=0, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
         config_frame.columnconfigure(1, weight=1)
         
@@ -109,7 +124,7 @@ class GoogleSearchGUI:
                        variable=self.test_mode).grid(row=1, column=0, columnspan=4, sticky=tk.W, pady=(10, 0))
         
         # Progress Section
-        progress_frame = ttk.LabelFrame(main_frame, text="Progress", padding="10")
+        progress_frame = ttk.LabelFrame(search_frame, text="Progress", padding="10")
         progress_frame.grid(row=1, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
         progress_frame.columnconfigure(0, weight=1)
         
@@ -139,7 +154,7 @@ class GoogleSearchGUI:
         self.failed_label.grid(row=0, column=3, sticky=tk.W)
         
         # Control buttons
-        button_frame = ttk.Frame(main_frame)
+        button_frame = ttk.Frame(search_frame)
         button_frame.grid(row=2, column=0, columnspan=2, pady=(0, 10))
         
         self.start_button = ttk.Button(button_frame, text="Start Search", command=self.start_search)
@@ -152,16 +167,115 @@ class GoogleSearchGUI:
         ttk.Button(button_frame, text="Open Results", command=self.open_results).grid(row=0, column=3)
         
         # Log Section
-        log_frame = ttk.LabelFrame(main_frame, text="Log", padding="10")
+        log_frame = ttk.LabelFrame(search_frame, text="Log", padding="10")
         log_frame.grid(row=3, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), pady=(0, 0))
         log_frame.columnconfigure(0, weight=1)
         log_frame.rowconfigure(0, weight=1)
-        main_frame.rowconfigure(3, weight=1)
+        search_frame.rowconfigure(3, weight=1)
         
         # Log text area
         self.log_text = scrolledtext.ScrolledText(log_frame, height=15, width=80)
         self.log_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
-    
+
+    def create_distributor_tab(self):
+        # File Distribution tab
+        dist_frame = ttk.Frame(self.notebook, padding="10")
+        self.notebook.add(dist_frame, text="File Distributor")
+        dist_frame.columnconfigure(1, weight=1)
+
+        # Configuration Section
+        dist_config_frame = ttk.LabelFrame(dist_frame, text="File Distribution Configuration", padding="10")
+        dist_config_frame.grid(row=0, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
+        dist_config_frame.columnconfigure(1, weight=1)
+
+        # File naming configuration
+        naming_frame = ttk.Frame(dist_config_frame)
+        naming_frame.grid(row=0, column=0, columnspan=3, sticky=(tk.W, tk.E), pady=2)
+
+        # File prefix
+        ttk.Label(naming_frame, text="File prefix:").grid(row=0, column=0, sticky=tk.W, padx=(0, 10))
+        self.file_prefix = tk.StringVar(value="user")
+        ttk.Entry(naming_frame, textvariable=self.file_prefix, width=15).grid(row=0, column=1, sticky=tk.W, padx=(0, 20))
+
+        # Start number
+        ttk.Label(naming_frame, text="Start number:").grid(row=0, column=2, sticky=tk.W, padx=(0, 10))
+        self.start_number = tk.IntVar(value=1)
+        ttk.Spinbox(naming_frame, from_=1, to=9999, width=8, textvariable=self.start_number).grid(row=0, column=3, sticky=tk.W, padx=(0, 20))
+
+        # End number
+        ttk.Label(naming_frame, text="End number:").grid(row=0, column=4, sticky=tk.W, padx=(0, 10))
+        self.end_number = tk.IntVar(value=5)
+        ttk.Spinbox(naming_frame, from_=1, to=9999, width=8, textvariable=self.end_number).grid(row=0, column=5, sticky=tk.W)
+
+        # Results file
+        ttk.Label(dist_config_frame, text="Results File:").grid(row=1, column=0, sticky=tk.W, pady=2)
+        self.dist_results_file = tk.StringVar(value="search_results.txt")
+        ttk.Entry(dist_config_frame, textvariable=self.dist_results_file, width=50).grid(row=1, column=1, sticky=(tk.W, tk.E), padx=(5, 5), pady=2)
+        ttk.Button(dist_config_frame, text="Browse", command=self.browse_dist_results_file).grid(row=1, column=2, padx=(5, 0), pady=2)
+
+        # Output directory
+        ttk.Label(dist_config_frame, text="Output Directory:").grid(row=2, column=0, sticky=tk.W, pady=2)
+        self.output_directory = tk.StringVar(value=".")
+        ttk.Entry(dist_config_frame, textvariable=self.output_directory, width=50).grid(row=2, column=1, sticky=(tk.W, tk.E), padx=(5, 5), pady=2)
+        ttk.Button(dist_config_frame, text="Browse", command=self.browse_output_directory).grid(row=2, column=2, padx=(5, 0), pady=2)
+
+        # Distribution settings
+        dist_settings_frame = ttk.Frame(dist_config_frame)
+        dist_settings_frame.grid(row=3, column=0, columnspan=3, sticky=(tk.W, tk.E), pady=(10, 0))
+
+        ttk.Label(dist_settings_frame, text="Lines per file (K):").grid(row=0, column=0, sticky=tk.W, padx=(0, 10))
+        self.lines_per_profile = tk.IntVar(value=10)
+        lines_spinbox = ttk.Spinbox(dist_settings_frame, from_=1, to=1000, width=10, textvariable=self.lines_per_profile)
+        lines_spinbox.grid(row=0, column=1, sticky=tk.W, padx=(0, 20))
+
+        # Allow duplicates checkbox
+        self.allow_duplicates = tk.BooleanVar(value=True)
+        ttk.Checkbutton(dist_settings_frame, text="Allow duplicates (same line in multiple files)",
+                       variable=self.allow_duplicates).grid(row=0, column=2, sticky=tk.W, padx=(0, 20))
+
+        # File generation info section
+        file_info_frame = ttk.LabelFrame(dist_frame, text="File Generation Information", padding="10")
+        file_info_frame.grid(row=1, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
+        file_info_frame.columnconfigure(0, weight=1)
+
+        # File status labels
+        self.file_count_label = ttk.Label(file_info_frame, text="Files to generate: 5")
+        self.file_count_label.grid(row=0, column=0, sticky=tk.W)
+
+        self.lines_status_label = ttk.Label(file_info_frame, text="Results lines: Not loaded")
+        self.lines_status_label.grid(row=1, column=0, sticky=tk.W)
+
+        self.distribution_status_label = ttk.Label(file_info_frame, text="Distribution: Ready")
+        self.distribution_status_label.grid(row=2, column=0, sticky=tk.W)
+
+        # Control buttons for distributor
+        dist_button_frame = ttk.Frame(dist_frame)
+        dist_button_frame.grid(row=2, column=0, columnspan=2, pady=(0, 10))
+
+        self.validate_button = ttk.Button(dist_button_frame, text="Validate Settings", command=self.validate_distribution_settings)
+        self.validate_button.grid(row=0, column=0, padx=(0, 10))
+
+        self.distribute_button = ttk.Button(dist_button_frame, text="Distribute Data", command=self.start_file_distribution, state=tk.DISABLED)
+        self.distribute_button.grid(row=0, column=1, padx=(0, 10))
+
+        # Add callbacks to update file count when naming changes
+        self.file_prefix.trace('w', self.update_file_count_display)
+        self.start_number.trace('w', self.update_file_count_display)
+        self.end_number.trace('w', self.update_file_count_display)
+
+        # Distribution log
+        dist_log_frame = ttk.LabelFrame(dist_frame, text="Distribution Log", padding="10")
+        dist_log_frame.grid(row=3, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), pady=(0, 10))
+        dist_log_frame.columnconfigure(0, weight=1)
+        dist_log_frame.rowconfigure(0, weight=1)
+        dist_frame.rowconfigure(3, weight=1)
+
+        self.dist_log_text = scrolledtext.ScrolledText(dist_log_frame, height=15, state=tk.DISABLED)
+        self.dist_log_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
+
+        # Clear distribution log button
+        ttk.Button(dist_log_frame, text="Clear Log", command=self.clear_dist_log).grid(row=1, column=0, pady=(5, 0))
+
     def browse_keywords_file(self):
         filename = filedialog.askopenfilename(
             title="Select Keywords File",
@@ -535,6 +649,284 @@ class GoogleSearchGUI:
             self.root.after(0, lambda: self.start_button.config(state=tk.NORMAL))
             self.root.after(0, lambda: self.stop_button.config(state=tk.DISABLED))
             self.root.after(0, lambda: self.status_label.config(text="Ready"))
+
+    # Profile Distributor Methods
+    def browse_dist_results_file(self):
+        """Browse for results file for distribution"""
+        filename = filedialog.askopenfilename(
+            title="Select Results File",
+            filetypes=[("Text files", "*.txt"), ("All files", "*.*")]
+        )
+        if filename:
+            self.dist_results_file.set(filename)
+
+    def browse_output_directory(self):
+        """Browse for output directory for user files"""
+        directory = filedialog.askdirectory(
+            title="Select Output Directory",
+            initialdir=self.output_directory.get()
+        )
+        if directory:
+            self.output_directory.set(directory)
+
+    def dist_log_message(self, message):
+        """Add message to distribution log"""
+        def update_log():
+            self.dist_log_text.config(state=tk.NORMAL)
+            self.dist_log_text.insert(tk.END, f"{message}\n")
+            self.dist_log_text.see(tk.END)
+            self.dist_log_text.config(state=tk.DISABLED)
+
+        if threading.current_thread() == threading.main_thread():
+            update_log()
+        else:
+            self.root.after(0, update_log)
+
+    def clear_dist_log(self):
+        """Clear distribution log"""
+        self.dist_log_text.config(state=tk.NORMAL)
+        self.dist_log_text.delete(1.0, tk.END)
+        self.dist_log_text.config(state=tk.DISABLED)
+
+    def update_file_count_display(self, *args):
+        """Update file count display when naming parameters change"""
+        try:
+            prefix = self.file_prefix.get()
+            start = self.start_number.get()
+            end = self.end_number.get()
+
+            if start <= end:
+                num_files = end - start + 1
+                if num_files == 1:
+                    file_range = f"{prefix}_{start}.txt"
+                else:
+                    file_range = f"{prefix}_{start}.txt to {prefix}_{end}.txt"
+                self.file_count_label.config(text=f"Files to generate: {num_files} ({file_range})")
+            else:
+                self.file_count_label.config(text="Files to generate: Invalid range (start > end)")
+        except tk.TclError:
+            # Handle case when values are being updated
+            self.file_count_label.config(text="Files to generate: Updating...")
+
+    def get_file_count(self):
+        """Calculate number of files based on start and end numbers"""
+        try:
+            start = self.start_number.get()
+            end = self.end_number.get()
+            return max(0, end - start + 1) if start <= end else 0
+        except tk.TclError:
+            return 0
+
+    def validate_file_naming(self):
+        """Validate file naming parameters"""
+        prefix = self.file_prefix.get().strip()
+
+        # Check prefix is not empty
+        if not prefix:
+            return False, "File prefix cannot be empty"
+
+        # Check prefix contains only valid filename characters
+        import re
+        if not re.match(r'^[a-zA-Z0-9_-]+$', prefix):
+            return False, "File prefix can only contain letters, numbers, underscores, and hyphens"
+
+        # Check number range
+        try:
+            start = self.start_number.get()
+            end = self.end_number.get()
+
+            if start > end:
+                return False, f"Start number ({start}) must be ≤ end number ({end})"
+
+            if start < 1:
+                return False, "Start number must be ≥ 1"
+
+            return True, "File naming is valid"
+
+        except tk.TclError:
+            return False, "Invalid number values"
+
+    def validate_distribution_settings(self):
+        """Validate settings and prepare for distribution"""
+        def validate_settings():
+            try:
+                self.dist_log_message("🔍 Validating distribution settings...")
+
+                # Check results file
+                results_file = self.dist_results_file.get()
+                if not os.path.exists(results_file):
+                    self.dist_log_message(f"❌ Results file not found: {results_file}")
+                    return
+
+                # Check output directory
+                output_dir = self.output_directory.get()
+                if not os.path.exists(output_dir):
+                    self.dist_log_message(f"❌ Output directory not found: {output_dir}")
+                    return
+
+                if not os.path.isdir(output_dir):
+                    self.dist_log_message(f"❌ Output path is not a directory: {output_dir}")
+                    return
+
+                # Validate file naming
+                naming_valid, naming_message = self.validate_file_naming()
+                if not naming_valid:
+                    self.dist_log_message(f"❌ {naming_message}")
+                    return
+
+                # Read and count lines
+                with open(results_file, 'r', encoding='utf-8') as f:
+                    lines = [line.strip() for line in f if line.strip()]
+
+                # Get file parameters
+                num_files = self.get_file_count()
+                lines_per_file = self.lines_per_profile.get()
+                allow_duplicates = self.allow_duplicates.get()
+                prefix = self.file_prefix.get()
+                start_num = self.start_number.get()
+                end_num = self.end_number.get()
+
+                # Update status
+                self.lines_status_label.config(text=f"Results lines: {len(lines)} loaded")
+
+                # Validate distribution feasibility
+                if not allow_duplicates:
+                    total_needed = num_files * lines_per_file
+                    if total_needed > len(lines):
+                        self.dist_log_message(f"⚠️  Warning: Need {total_needed} lines but only have {len(lines)}")
+                        self.dist_log_message(f"   Either enable duplicates or reduce files/lines per file")
+                        max_per_file = len(lines) // num_files if num_files > 0 else 0
+                        self.dist_log_message(f"   Max lines per file without duplicates: {max_per_file}")
+                        return
+
+                # Show distribution plan
+                self.dist_log_message(f"✅ Settings validated successfully!")
+                self.dist_log_message(f"📊 Distribution plan:")
+                self.dist_log_message(f"   Files to create: {num_files} ({prefix}_{start_num}.txt to {prefix}_{end_num}.txt)")
+                self.dist_log_message(f"   Lines per file: {lines_per_file}")
+                self.dist_log_message(f"   Total lines available: {len(lines)}")
+                self.dist_log_message(f"   Output directory: {output_dir}")
+                self.dist_log_message(f"   Allow duplicates: {allow_duplicates}")
+
+                self.distribution_status_label.config(text=f"Distribution: Ready ({num_files} files × {lines_per_file} lines)")
+
+                # Enable distribute button
+                self.root.after(0, lambda: self.distribute_button.config(state=tk.NORMAL))
+
+            except Exception as e:
+                self.dist_log_message(f"❌ Error validating settings: {e}")
+
+        # Run in background thread
+        threading.Thread(target=validate_settings, daemon=True).start()
+
+    def start_file_distribution(self):
+        """Start the file distribution process"""
+        def run_distribution():
+            try:
+                self.dist_log_message("🚀 Starting File Distribution")
+                self.dist_log_message("=" * 50)
+
+                # Disable button during distribution
+                self.root.after(0, lambda: self.distribute_button.config(state=tk.DISABLED))
+                self.root.after(0, lambda: self.distribution_status_label.config(text="Distribution: Running..."))
+
+                # Get settings
+                results_file = self.dist_results_file.get()
+                output_dir = self.output_directory.get()
+                prefix = self.file_prefix.get()
+                start_num = self.start_number.get()
+                end_num = self.end_number.get()
+                num_files = self.get_file_count()
+                lines_per_file = self.lines_per_profile.get()
+                allow_duplicates = self.allow_duplicates.get()
+
+                # Validate settings
+                if not os.path.exists(output_dir):
+                    self.dist_log_message(f"❌ Output directory not found: {output_dir}")
+                    return
+
+                naming_valid, naming_message = self.validate_file_naming()
+                if not naming_valid:
+                    self.dist_log_message(f"❌ {naming_message}")
+                    return
+
+                self.dist_log_message(f"📁 Output directory: {output_dir}")
+                self.dist_log_message(f"📝 File naming: {prefix}_{start_num}.txt to {prefix}_{end_num}.txt")
+
+                # Read results file
+                self.dist_log_message(f"📄 Reading {results_file}...")
+                with open(results_file, 'r', encoding='utf-8') as f:
+                    all_lines = [line.strip() for line in f if line.strip()]
+
+                self.dist_log_message(f"📊 Found {len(all_lines)} lines in results file")
+                self.dist_log_message(f"🎯 Creating {num_files} files with {lines_per_file} lines each")
+                self.dist_log_message(f"🔄 Duplicates allowed: {allow_duplicates}")
+
+                # Validate data availability
+                if not allow_duplicates:
+                    total_needed = num_files * lines_per_file
+                    if total_needed > len(all_lines):
+                        self.dist_log_message(f"⚠️  Warning: Need {total_needed} lines but only have {len(all_lines)}")
+                        self.dist_log_message(f"   Reducing lines per file to {len(all_lines) // num_files}")
+                        lines_per_file = max(1, len(all_lines) // num_files)
+
+                used_lines = set() if not allow_duplicates else None
+                created_files = []
+
+                # Create files with custom naming
+                for file_num in range(start_num, end_num + 1):
+                    filename = f"{prefix}_{file_num}.txt"
+                    filepath = os.path.join(output_dir, filename)
+                    self.dist_log_message(f"📝 Creating {filename}...")
+
+                    # Select random lines for this file
+                    if allow_duplicates:
+                        # With replacement - can reuse lines
+                        selected_lines = random.sample(all_lines, min(lines_per_file, len(all_lines)))
+                    else:
+                        # Without replacement - each line used only once
+                        available_lines = [line for line in all_lines if line not in used_lines]
+
+                        if len(available_lines) < lines_per_file:
+                            self.dist_log_message(f"⚠️  Only {len(available_lines)} lines available for {filename}")
+                            selected_lines = available_lines
+                        else:
+                            selected_lines = random.sample(available_lines, lines_per_file)
+
+                        # Mark lines as used
+                        used_lines.update(selected_lines)
+
+                    # Write file
+                    with open(filepath, 'w', encoding='utf-8') as f:
+                        for line in selected_lines:
+                            f.write(line + '\n')
+
+                    created_files.append(filepath)
+                    self.dist_log_message(f"✅ Created {filename} with {len(selected_lines)} lines")
+
+                # Success summary
+                self.dist_log_message(f"\n🎉 Distribution completed successfully!")
+                self.dist_log_message(f"📁 Created {len(created_files)} files in: {output_dir}")
+                for filepath in created_files[:10]:  # Show first 10
+                    filename = os.path.basename(filepath)
+                    self.dist_log_message(f"   {filename}")
+                if len(created_files) > 10:
+                    self.dist_log_message(f"   ... and {len(created_files) - 10} more files")
+
+                self.root.after(0, lambda: self.distribution_status_label.config(text="Distribution: Completed successfully"))
+
+            except Exception as e:
+                self.dist_log_message(f"\n❌ Distribution error: {e}")
+                self.root.after(0, lambda: self.distribution_status_label.config(text="Distribution: Error"))
+
+            finally:
+                # Re-enable button
+                self.root.after(0, lambda: self.distribute_button.config(state=tk.NORMAL))
+
+        # Run in background thread
+        threading.Thread(target=run_distribution, daemon=True).start()
+
+
 
 def main():
     root = tk.Tk()
